@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>Phishing Website Detection</title>
+  <style>
+    .fade-in { animation: fadeIn 0.8s ease-in-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    /* Card Hover */
+    .card-hover:hover { box-shadow: 0 6px 32px rgba(99,102,241,.24); transform: translateY(-3px) scale(1.02); }
+    /* Subtle glass blur effect */
+    .glass { background: rgba(255,255,255,0.65); backdrop-filter: blur(8px); }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-indigo-200 via-purple-100 to-indigo-500 min-h-screen text-gray-900 relative">
+  <!-- Background SVG & Illustration -->
+  <div class="pointer-events-none absolute inset-0 z-0">
+    <svg width="100%" height="100%" viewBox="0 0 1440 800" fill="none" xmlns="http://www.w3.org/2000/svg"
+      class="absolute inset-0 h-full w-full opacity-20">
+      <circle cx="900" cy="300" r="350" fill="#c7d2fe"/>
+      <circle cx="360" cy="650" r="220" fill="#e9d5ff"/>
+      <circle cx="1100" cy="650" r="130" fill="#a5b4fc"/>
+    </svg>
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="absolute right-16 top-16 w-36 opacity-40" alt="Security Icon"/>
+    <img src="https://cdn-icons-png.flaticon.com/512/1187/1187595.png" class="absolute left-16 bottom-16 w-24 opacity-40" alt="Fishing Hook"/>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-50 glass shadow-sm">
+    <div class="mx-auto flex max-w-screen-xl items-center justify-between px-6 py-4">
+      <div class="flex items-center gap-3">
+        <img src="https://cdn-icons-png.flaticon.com/512/1048/1048947.png" alt="Logo" class="h-10 w-10"/>
+        <a href="/" class="text-2xl font-extrabold bg-gradient-to-r from-indigo-500 to-purple-600 bg-clip-text text-transparent drop-shadow-md hover:scale-105 transition">🔒 PhishGuard</a>
+      </div>
+      <nav class="hidden gap-8 md:flex font-medium">
+        <a href="/" class="text-indigo-600 hover:underline underline-offset-8">Home</a>
+        <a href="#detection" class="hover:text-indigo-600 hover:underline">Detection</a>
+        <a href="#about" class="hover:text-indigo-600 hover:underline">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative mx-auto max-w-screen-xl px-6 py-20 flex flex-col items-center text-center fade-in">
+    <div class="mb-6">
+      <img src="https://cdn-icons-png.flaticon.com/512/810/810149.png" alt="Phishing Detection" class="w-20 mx-auto opacity-90"/>
+    </div>
+    <h1 class="text-5xl font-extrabold bg-gradient-to-r from-indigo-900 via-purple-600 to-indigo-500 bg-clip-text text-transparent drop-shadow-md">
+      Detect Phishing Websites Instantly
+    </h1>
+    <p class="mt-6 text-xl text-gray-700 max-w-2xl mx-auto font-medium">
+      Enter a website URL below and let our <span class="font-bold text-indigo-700">AI</span> instantly check if it's safe or a phishing attempt.
+    </p>
+  </section>
+
+  <!-- Detection Card/Form -->
+  <section id="detection" class="mx-auto max-w-xl px-6 fade-in">
+    <div class="rounded-3xl glass p-10 shadow-2xl card-hover transition mx-auto">
+      <h2 class="mb-6 text-3xl font-bold text-indigo-700 text-center tracking-tight flex items-center justify-center gap-2">
+        <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" class="h-7 w-7 mr-2"/>Check a Website
+      </h2>
+      <form method="POST" action="/" class="space-y-4">
+        <input
+          type="text"
+          name="url"
+          id="url"
+          placeholder="https://example.com"
+          class="w-full rounded-xl border border-indigo-300 bg-white/85 px-4 py-3 text-gray-700 shadow-md focus:border-purple-500 focus:ring-2 focus:ring-purple-200 transition"
+          required
+        >
+        <button
+          type="submit"
+          class="w-full rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 px-4 py-3 font-semibold text-white shadow-lg hover:from-indigo-700 hover:to-purple-700 hover:scale-105 transition"
+        >
+          🚀 Analyze Website
+        </button>
+      </form>
+      <!-- Prediction Result -->
+      {% if predict %}
+      <div class="fade-in mt-8 text-xl font-bold text-center rounded-xl border shadow-lg
+        {% if 'Phishing' in predict %}bg-red-100 text-red-700 border-red-400
+        {% elif 'Legitimate' in predict %}bg-green-100 text-green-700 border-green-400
+        {% else %}bg-yellow-100 text-yellow-700 border-yellow-400{% endif %}">
+        {{ predict }}
+      </div>
+      {% endif %}
+      <div class="mt-7 mb-2 text-gray-500 text-sm text-center">
+        <span class="font-semibold">100,000+ URLs checked</span> | Fast | Secure
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="mx-auto max-w-screen-md px-6 py-20 text-center fade-in">
+    <div class="mb-5 flex justify-center">
+      <img src="https://cdn-icons-png.flaticon.com/512/1041/1041916.png" alt="About" class="w-16"/>
+    </div>
+    <h2 class="text-3xl font-bold text-gray-800 drop-shadow-sm">About This Project</h2>
+    <p class="mt-4 text-lg text-gray-700 leading-relaxed">
+      <span class="font-semibold text-indigo-600">PhishGuard</span> uses a machine learning model trained on thousands of URLs to identify phishing attempts.<br>
+      Our goal is to help users browse safely and avoid online scams and threats.
+    </p>
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-7">
+      <div class="flex flex-col items-center">
+        <img src="https://cdn-icons-png.flaticon.com/512/190/190411.png" alt="AI Model" class="w-12 mb-2"/>
+        <span class="font-bold text-indigo-700">AI-Powered</span><span class="text-xs text-gray-500">Machine Learning Model</span>
+      </div>
+      <div class="flex flex-col items-center">
+        <img src="https://cdn-icons-png.flaticon.com/512/2462/2462719.png" alt="Database" class="w-12 mb-2"/>
+        <span class="font-bold text-indigo-700">Large Dataset</span><span class="text-xs text-gray-500">Thousand of URLs</span>
+      </div>
+      <div class="flex flex-col items-center">
+        <img src="https://cdn-icons-png.flaticon.com/512/1689/1689406.png" alt="Security" class="w-12 mb-2"/>
+        <span class="font-bold text-indigo-700">Safe Browsing</span><span class="text-xs text-gray-500">Protect Users</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="mt-16 glass py-7 text-center text-gray-500 shadow-inner">
+    <span class="font-semibold text-indigo-600">© 2025 PhishGuard.</span>
+    <span class="mx-2">|</span>
+    <span>Built for <span class="font-bold">cybersecurity awareness</span>.</span>
+  </footer>
+</body>
+</html>
